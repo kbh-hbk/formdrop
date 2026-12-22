@@ -1,0 +1,28 @@
+# FormDrop on Render (free tier) - alternative to the VPS script.
+# Render free web services spin down after inactivity and have an
+# ephemeral filesystem: data.db resets on redeploy. Acceptable for the
+# 14-day market test only; move to the VPS script (deploy.sh) or add a
+# paid persistent disk before taking real customers.
+# Deploy: push this repo to GitHub, then Render -> New -> Blueprint ->
+# select the repo. Account creation on Render/GitHub is a human step.
+services:
+  - type: web
+    name: formdrop
+    runtime: python
+    buildCommand: "true"
+    startCommand: "python3 app.py $PORT"
+    envVars:
+      - key: FORMDROP_BIND
+        value: "0.0.0.0"
+      - key: FORMDROP_FREE_LIMIT
+        value: "50"
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
